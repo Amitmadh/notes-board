@@ -1,0 +1,9 @@
+# Added to the server block on a server (compose.prod.yaml): HTTPS for DOMAIN with the
+# certificate certbot saved in /etc/letsencrypt, and plain HTTP sent there
+listen 443 ssl;
+ssl_certificate /etc/letsencrypt/live/${DOMAIN}/fullchain.pem;
+ssl_certificate_key /etc/letsencrypt/live/${DOMAIN}/privkey.pem;
+
+if ($scheme = http) {
+    return 301 https://${DOMAIN}$request_uri;
+}

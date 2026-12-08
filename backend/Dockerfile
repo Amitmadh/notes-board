@@ -36,5 +36,9 @@ COPY main.py ./
 
 EXPOSE 8000
 
+# A user without root rights for better security
+RUN useradd --system app
+USER app
+
 # Run the application
 CMD ["python", "main.py"]

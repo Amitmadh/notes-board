@@ -1,0 +1,13 @@
+# The app on a server, over HTTPS: nginx answers on ports 80 and 443 with the
+# certificate certbot made for DOMAIN. To use it, set DOMAIN and
+# COMPOSE_FILE=compose.yaml:compose.prod.yaml in the server's .env.
+services:
+  frontend:
+    ports: !override
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env}
+    volumes:
+      - ./frontend/https.conf.template:/etc/nginx/templates/https/https.conf.template:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro

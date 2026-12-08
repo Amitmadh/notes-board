@@ -20,7 +20,23 @@ docker compose up --build
 Then open http://localhost:8080. Boards are kept in the `db-data` volume.
 
 The sign-in cookie is `Secure`, which browsers accept over plain HTTP only on
-`localhost`. Anywhere else, put HTTPS in front.
+`localhost`. Anywhere else, use HTTPS, as below.
+
+## Run on a server
+
+On a Linux server with Docker and certbot, ports 80 and 443 open, and a domain whose DNS
+points at it:
+
+```sh
+git clone https://github.com/Amitmadh/notes-board && cd notes-board
+cp .env.example .env   # set the passwords and SECRET_KEY, and uncomment DOMAIN and COMPOSE_FILE
+sudo certbot certonly --standalone -d your.domain   # while port 80 is still free
+docker compose up -d --build
+```
+
+nginx reads the certificate from `/etc/letsencrypt` (`compose.prod.yaml`). The app is then
+at `https://` and your domain. To renew the certificate, free port 80 for certbot:
+`docker compose stop frontend && sudo certbot renew && docker compose start frontend`.
 
 ## Scaling
 
