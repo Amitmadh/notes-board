@@ -4,7 +4,7 @@ import { DeleteIcon, RotateLeftIcon, RotateRightIcon, ZoomInIcon, ZoomOutIcon } 
 
 const SHAPES: MenuItem<string>[] = [
     { value: "rectangle", label: "Rectangle" },
-    { value: "circle", label: "Circle" },
+    { value: "ellipse", label: "Circle" },
     { value: "triangle", label: "Triangle" },
     { value: "diamond", label: "Diamond" },
     { value: "hexagon", label: "Hexagon" },

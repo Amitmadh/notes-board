@@ -16,7 +16,7 @@ NOTE = {
     "width": 30,
     "height": 40,
 }
-OTHER_NOTE = {"id": "note-2", "type": "circle", "radius": 5}
+OTHER_NOTE = {"id": "note-2", "type": "ellipse", "width": 10, "height": 10}
 TEXT_NOTE = {"id": "note-3", "type": "text", "text": "note"}
 
 

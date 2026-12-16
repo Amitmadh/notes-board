@@ -1,6 +1,6 @@
 import { useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type Ref } from "react";
 import {
-    Arrow, Canvas, Circle, Cursor, Diamond, Hexagon, McImage, McText, nodeFromJSON, Rectangle, Shape, Star, Triangle,
+    Arrow, Canvas, Cursor, Diamond, Ellipse, Hexagon, McImage, McText, nodeFromJSON, Rectangle, Shape, Star, Triangle,
     type McNode, type McNodeJSON,
 } from "microcanvas";
 import type { Doc } from "yjs";
@@ -24,6 +24,7 @@ const NOTE_WIDTH = 160;
 // shapes that fill a box, with the size each starts at
 const BOX_SHAPES = new Map([
     ["rectangle", { shape: Rectangle, width: 100, height: 60 }],
+    ["ellipse", { shape: Ellipse, width: 80, height: 80 }],
     ["triangle", { shape: Triangle, width: 100, height: 90 }],
     ["diamond", { shape: Diamond, width: 100, height: 100 }],
     ["hexagon", { shape: Hexagon, width: 100, height: 90 }],
@@ -34,7 +35,6 @@ const BOX_SHAPES = new Map([
 
 // centered on x, y
 function createShape(kind: string, x: number, y: number): McNode | undefined {
-    if (kind === "circle") return new Circle({ ...newNodeOptions(), ...SHAPE_STYLE, x, y, radius: 40 });
     const box = BOX_SHAPES.get(kind);
     if (!box) return undefined;
     const { width, height } = box;
@@ -53,7 +53,7 @@ type Fields = Record<string, unknown>;
 // fields never set from a change
 const FIXED_FIELDS = new Set(["id", "type", "src", "text", "ytext"]);
 // for grouping changes of one of those fields
-const GEOMETRY_FIELDS = ["x", "y", "width", "height", "radius", "rotation", "scaleX", "scaleY"];
+const GEOMETRY_FIELDS = ["x", "y", "width", "height", "rotation", "scaleX", "scaleY"];
 
 const changedFields = (fields: Fields, from: Fields | undefined) => Object.fromEntries(
     Object.entries(fields).filter(([key, value]) => JSON.stringify(value) !== JSON.stringify(from?.[key]))

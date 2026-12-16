@@ -97,15 +97,17 @@ class ShapeNode(Node):
 
 class BoxNode(ShapeNode):
     type: Literal[
-        "rectangle", "triangle", "diamond", "hexagon", "star", "arrow", "cursor"
+        "rectangle",
+        "ellipse",
+        "triangle",
+        "diamond",
+        "hexagon",
+        "star",
+        "arrow",
+        "cursor",
     ]
     width: FiniteFloat
     height: FiniteFloat
-
-
-class CircleNode(ShapeNode):
-    type: Literal["circle"]
-    radius: FiniteFloat
 
 
 class TextNode(Node):
@@ -144,9 +146,7 @@ class ImageNode(Node):
     height: FiniteFloat
 
 
-AnyNode = Annotated[
-    BoxNode | CircleNode | TextNode | ImageNode, Field(discriminator="type")
-]
+AnyNode = Annotated[BoxNode | TextNode | ImageNode, Field(discriminator="type")]
 ValidNode = TypeAdapter(AnyNode)
 
 

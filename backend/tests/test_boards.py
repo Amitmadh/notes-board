@@ -169,7 +169,7 @@ def test_a_notes_id_cant_change(client, auth_headers, open_board):
 @pytest.mark.parametrize(
     "changes",
     [
-        {"type": "circle"},
+        {"type": "ellipse"},
         {"text": "hello"},
         {"ytext": "AAA="},
         {"src": "/api/images/a.png"},
